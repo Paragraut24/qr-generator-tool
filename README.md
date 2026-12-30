@@ -17,4 +17,4 @@ npm run build
 
 Serve the generated `out/` directory with any static HTTP server. Clipboard image copying requires a secure context and browser support.
 
-The app includes a sample destination so the initial preview is visible. Replace it with your own content. Uploaded logos are rasterized locally for compatibility and embedded in both exports. The QR modules in the SVG stay vector. Scan a sample of the final design before printing, especially when using a logo, transparent background, or a small quiet zone.
+Start with a blank field, paste a destination, or choose Try an example. Uploaded logos are rasterized locally for compatibility and embedded in both exports. The QR modules in the SVG stay vector. Scan a sample of the final design before printing, especially when using a logo, transparent background, or a small quiet zone.

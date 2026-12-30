@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { AlignLeft, CircleAlert, Link2, Star, Wifi } from "lucide-react";
 import { getPayload, type Content, type Preset, type Security } from "../lib/payload";
 import { SectionTitle, Select } from "./controls";
@@ -20,9 +21,22 @@ export function ContentPanel({
   onContent: <K extends keyof Content>(key: K, value: Content[K]) => void;
   payload: ReturnType<typeof getPayload>;
 }) {
+  const urlField = useRef<HTMLInputElement>(null);
+  const [pasteHint, setPasteHint] = useState("");
+  async function pasteLink() {
+    try {
+      const value = await navigator.clipboard.readText();
+      if (!value.trim()) throw new Error();
+      onContent("url", value.trim());
+      setPasteHint("");
+    } catch {
+      setPasteHint("Paste directly into the URL field.");
+    }
+    urlField.current?.focus();
+  }
   return (
     <section className="panel">
-      <SectionTitle icon={<Link2 size={17} />}>QR content</SectionTitle>
+      <SectionTitle icon={<Link2 size={17} />}>Choose your content</SectionTitle>
       <div className="presets" role="group" aria-label="QR content type">
         {modes.map(({ key, label, icon: Icon }) => (
           <button key={key} type="button" aria-pressed={preset === key} onClick={() => onPreset(key)}>
@@ -33,11 +47,16 @@ export function ContentPanel({
       {preset === "url" && (
         <label className="field content-input">
           <span>Destination URL</span>
-          <input type="url" value={content.url} placeholder="https://g.page/r/…/review"
+          <input ref={urlField} type="url" value={content.url} placeholder="https://g.page/r/…/review"
             aria-invalid={Boolean(payload.error)} aria-describedby="content-help"
-            onChange={(event) => onContent("url", event.target.value)} />
+            onChange={(event) => { setPasteHint(""); onContent("url", event.target.value); }} />
         </label>
       )}
+      {preset === "url" && <div className="input-actions">
+        <button type="button" onClick={pasteLink}>Paste link</button>
+        {!content.url && <button type="button" onClick={() => { onContent("url", "https://example.com"); setPasteHint(""); }}>Try an example</button>}
+      </div>}
+      {preset === "url" && pasteHint && <p role="status">{pasteHint}</p>}
       {preset === "review" && (
         <label className="field content-input">
           <span>Google Place ID</span>
@@ -79,6 +98,7 @@ export function ContentPanel({
           wifi: "Anyone who scans the code can read the network credentials.",
         }[preset]}
       </p>
+      {preset === "review" && <a className="place-help" href="https://developers.google.com/maps/documentation/places/web-service/place-id#find-id" target="_blank" rel="noreferrer">Find your business in Google’s Place ID Finder</a>}
     </section>
   );
 }

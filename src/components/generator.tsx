@@ -11,7 +11,7 @@ import { PreviewPanel } from "./preview-panel";
 export function Generator() {
   const [preset, setPreset] = useState<Preset>("url");
   const [content, setContent] = useState<Content>({
-    url: "https://example.com",
+    url: "",
     review: "",
     text: "",
     ssid: "",
@@ -34,8 +34,11 @@ export function Generator() {
     <div className="generator-layout">
       <div className="settings">
         <ContentPanel content={content} preset={preset} onPreset={setPreset} onContent={updateContent} payload={payload} />
+        <details className="customize panel"><summary>Customize your QR code</summary>
         <AppearancePanel style={style} onStyle={updateStyle} />
         <LogoPanel logo={logo} style={style} onStyle={updateStyle} onLogo={setLogo} />
+        <button className="reset-style" onClick={() => { setStyle(defaultStyle); setLogo(undefined); }}>Reset appearance to defaults</button>
+        </details>
       </div>
       <PreviewPanel data={payload.data} style={style} logo={logo?.source} />
     </div>

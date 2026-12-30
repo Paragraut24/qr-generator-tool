@@ -15,8 +15,9 @@ export default function Home() {
       </header>
       <main className="frame">
         <section className="intro">
-          <h1>QR Code Generator</h1>
-          <p>Create a static QR code, make it yours, and download it for free.</p>
+          <div className="hero-copy"><h1>QR Code<br />Generator<span>.</span></h1>
+          <p>Add a link, text, or Wi-Fi network. Download a QR code that lasts.</p></div>
+          <div className="paper-art" aria-hidden="true"><i /><i /><b><QrCode size={100} strokeWidth={2.4} /></b></div>
         </section>
         <Generator />
       </main>

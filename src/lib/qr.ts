@@ -6,6 +6,7 @@ export const DOT_STYLES = ["square", "rounded", "dots", "classy", "classy-rounde
 export const CORNER_STYLES = ["square", "extra-rounded", "dot"] as const;
 
 const correctionCapacity = { L: 0.07, M: 0.15, Q: 0.25, H: 0.3 };
+export const MAX_LOGO_RATIO = { L: 0.18, M: 0.27, Q: 0.35, H: 0.35 };
 
 export interface StyleSettings {
   correction: (typeof CORRECTIONS)[number];
@@ -63,7 +64,7 @@ export async function renderQr(
       hideBackgroundDots: style.hideDots,
       // qr-code-styling measures imageSize as a share of correctable modules.
       // Convert the slider’s intended side length into that area fraction.
-      imageSize: Math.min(1, style.logoSize ** 2 / correctionCapacity[style.correction]),
+      imageSize: Math.min(0.5, style.logoSize ** 2 / correctionCapacity[style.correction]),
       margin: Math.round(3 * scale),
       saveAsBlob: false,
     },

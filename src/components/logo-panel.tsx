@@ -90,8 +90,9 @@ export function LogoPanel({
       <div className="appearance-bottom logo-settings">
         <Toggle label="Hide dots behind logo" checked={style.hideDots} onChange={(value) => onStyle("hideDots", value)} />
         <Slider label="Logo size" value={style.logoSize} min={0.2} max={0.35} step={0.01}
-          display={`${Math.round(style.logoSize * 100)}%`} onChange={(value) => onStyle("logoSize", value)} />
+          display={`${Math.round(style.logoSize * 100)}%`} disabled={!logo} onChange={(value) => onStyle("logoSize", value)} />
       </div>
+      {!logo && <p className="field-help">Upload a logo to adjust its size.</p>}
       {error && <p className="field-help warning" role="alert"><CircleAlert size={14} />{error}</p>}
       {logo && style.correction !== "H" && (
         <p className="field-help warning"><CircleAlert size={14} />Use error correction H for better scanning with a logo.</p>

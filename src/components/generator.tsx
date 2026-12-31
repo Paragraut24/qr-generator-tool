@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { getPayload, type Content, type Preset } from "../lib/payload";
-import { defaultStyle } from "../lib/qr";
+import { defaultStyle, MAX_LOGO_RATIO, type StyleSettings } from "../lib/qr";
 import { AppearancePanel, type UpdateStyle } from "./appearance-panel";
 import { ContentPanel } from "./content-panel";
 import { LogoPanel, type Logo } from "./logo-panel";
@@ -26,6 +26,15 @@ export function Generator() {
   }
 
   const updateStyle: UpdateStyle = (key, value) => {
+    if (key === "correction") {
+      const correction = value as StyleSettings["correction"];
+      setStyle((current) => ({
+        ...current,
+        correction,
+        logoSize: Math.min(current.logoSize, MAX_LOGO_RATIO[correction]),
+      }));
+      return;
+    }
     setStyle((current) => ({ ...current, [key]: value }));
   };
 

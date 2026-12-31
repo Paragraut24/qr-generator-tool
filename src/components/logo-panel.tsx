@@ -1,6 +1,6 @@
 import { CircleAlert, ImagePlus, Image as ImageIcon, X } from "lucide-react";
 import { useRef, useState } from "react";
-import type { StyleSettings } from "../lib/qr";
+import { MAX_LOGO_RATIO, type StyleSettings } from "../lib/qr";
 import type { UpdateStyle } from "./appearance-panel";
 import { SectionTitle, Slider, Toggle } from "./controls";
 
@@ -89,7 +89,7 @@ export function LogoPanel({
       )}
       <div className="appearance-bottom logo-settings">
         <Toggle label="Hide dots behind logo" checked={style.hideDots} onChange={(value) => onStyle("hideDots", value)} />
-        <Slider label="Logo size" value={style.logoSize} min={0.2} max={0.35} step={0.01}
+        <Slider label="Logo size" value={style.logoSize} min={0.15} max={MAX_LOGO_RATIO[style.correction]} step={0.01}
           display={`${Math.round(style.logoSize * 100)}%`} disabled={!logo} onChange={(value) => onStyle("logoSize", value)} />
       </div>
       {!logo && <p className="field-help">Upload a logo to adjust its size.</p>}

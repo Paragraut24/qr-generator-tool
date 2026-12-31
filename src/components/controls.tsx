@@ -43,7 +43,7 @@ export function Toggle({
 }
 
 export function Slider({
-  label, value, min, max, step = 1, display, onChange,
+  label, value, min, max, step = 1, display, disabled, onChange,
 }: {
   label: string;
   value: number;
@@ -51,12 +51,13 @@ export function Slider({
   max: number;
   step?: number;
   display: string;
+  disabled?: boolean;
   onChange: (value: number) => void;
 }) {
   return (
     <label className="field slider">
       <span className="flex items-center justify-between gap-2">{label}<span className="range-value">{display}</span></span>
-      <input type="range" value={value} min={min} max={max} step={step}
+      <input type="range" value={value} min={min} max={max} step={step} disabled={disabled}
         onChange={(event) => onChange(event.target.valueAsNumber)} />
     </label>
   );

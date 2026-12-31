@@ -35,7 +35,10 @@ export function Generator() {
       <div className="settings">
         <ContentPanel content={content} preset={preset} onPreset={setPreset} onContent={updateContent} payload={payload} />
         <details className="customize panel"><summary>Customize your QR code</summary>
-        <AppearancePanel style={style} onStyle={updateStyle} />
+        <AppearancePanel style={style} onStyle={updateStyle} onPreset={(preset) => {
+          const { name, ...appearance } = preset;
+          setStyle((current) => ({ ...current, ...appearance, transparent: false }));
+        }} />
         <LogoPanel logo={logo} style={style} onStyle={updateStyle} onLogo={setLogo} />
         <button className="reset-style" onClick={() => { setStyle(defaultStyle); setLogo(undefined); }}>Reset appearance to defaults</button>
         </details>

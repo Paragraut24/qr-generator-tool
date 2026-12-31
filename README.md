@@ -15,7 +15,7 @@ A browser-based tool for making direct, static QR codes. Paste a destination, cu
 | **Plain text** | The text you enter |
 | **Wi-Fi** | Network name, security type, and password when needed |
 
-The preview updates as you edit. Customize colors, dot and corner shapes, error correction, quiet zone, transparency, and an optional center logo. Export a **512, 1024, or 2048 px PNG**, download a **scalable SVG**, or copy the PNG to your clipboard.
+The preview updates as you edit. Start with a Classic, Citrus, Midnight, or Rose appearance preset, then customize colors, dot and corner shapes, error correction, quiet zone, transparency, and an optional center logo. Export a **512, 1024, or 2048 px PNG**, download a **scalable SVG**, or copy the PNG to your clipboard.
 
 ### Private by design
 

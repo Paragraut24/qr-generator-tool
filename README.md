@@ -1,20 +1,44 @@
 # QR Studio
 
-QR Studio generates direct, static QR codes entirely in the browser. It supports URLs, Google Review Place IDs, plain text, and Wi-Fi. QR data and logos stay on the device. Printed codes continue to encode the original content even if the app is removed. Linked destinations must remain available separately.
+A browser-based generator for direct, static QR codes. Create codes for links, Google Reviews, plain text, and Wi-Fi without a backend, redirect service, account, or tracking.
+
+**Live app** [qr-generator-tool-b730.netlify.app](https://qr-generator-tool-b730.netlify.app/)
+
+## Features
+
+- Live preview with a simple paste, preview, and download flow
+- URL validation and a warning for common redirect and short-link domains
+- Google Review links generated from a Google Place ID
+- Wi-Fi codes for WPA/WPA2, WEP, and open networks
+- Foreground and background colors, dot and corner shapes, error correction, quiet zone, and transparency
+- Optional PNG or SVG center logo with a size limit and scannability guidance
+- PNG downloads at 512, 1024, or 2048 px, scalable SVG downloads, and PNG clipboard copying
+- Responsive layout and reduced-motion-aware preview feedback
+
+QR content and uploaded logos are processed in your browser. A downloaded code contains the destination or text directly. A linked page must remain available for its QR code to keep leading somewhere useful.
 
 ## Run locally
+
+Requires Node.js 20.9 or newer.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-## Build for static hosting
+Open [localhost:3000](http://localhost:3000). The initial field is blank. Paste a link or select **Try an example** to see a preview.
+
+## Build
 
 ```sh
+npm run typecheck
 npm run build
 ```
 
-Serve the generated `out/` directory with any static HTTP server. Clipboard image copying requires a secure context and browser support.
+Next.js exports the static site to `out/`. Serve that directory with any static HTTP host. Image copying needs browser clipboard support and a secure context, such as HTTPS.
 
-Start with a blank field, paste a destination, or choose Try an example. Uploaded logos are rasterized locally for compatibility and embedded in both exports. The QR modules in the SVG stay vector. Scan a sample of the final design before printing, especially when using a logo, transparent background, or a small quiet zone.
+## Deployment
+
+The current production site is on Netlify. Its build command is `npm run build` and its publish directory is `out`, as set in [netlify.toml](netlify.toml). The current production release was deployed by upload. To deploy every future push automatically, connect this GitHub repository to the Netlify project and select `main` as the production branch.
+
+Scan a sample on its final background before printing, particularly when using a logo, transparency, or a small quiet zone. Uploaded logos are embedded as raster images for compatibility while the QR modules in SVG downloads remain vector.

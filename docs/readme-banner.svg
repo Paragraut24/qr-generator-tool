@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+  <title id="title">QR Studio</title>
+  <desc id="desc">A bright yellow banner with bold black type and colorful folder cards holding a QR illustration.</desc>
+  <rect width="1200" height="330" rx="22" fill="#faf3ed"/>
+  <rect x="17" y="18" width="1166" height="294" rx="18" fill="#24201e"/>
+  <rect x="12" y="12" width="1166" height="294" rx="18" fill="#ffcf37" stroke="#24201e" stroke-width="4"/>
+  <rect x="59" y="54" width="48" height="48" rx="9" fill="#fffdfa" stroke="#24201e" stroke-width="4"/>
+  <path d="M70 65h10v10H70zm16 0h10v10H86zM70 81h10v10H70zm17 2h3v3h6v5h-9z" fill="#24201e"/>
+  <text x="121" y="86" fill="#1c1a19" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="800" letter-spacing="-1.5">QR Studio</text>
+  <text x="59" y="183" fill="#1c1a19" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="900" letter-spacing="-4">Make a code.</text>
+  <text x="59" y="251" fill="#1c1a19" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="900" letter-spacing="-4">Make it yours<tspan fill="#773a96">.</tspan></text>
+  <g transform="translate(820 72) rotate(-12 100 100)">
+    <rect x="12" y="23" width="210" height="212" rx="12" fill="#24201e"/>
+    <rect x="6" y="17" width="210" height="212" rx="12" fill="#ffa4b3" stroke="#24201e" stroke-width="4"/>
+    <path d="M6 33V17a12 12 0 0 1 12-12h68l20 12" fill="#ffa4b3" stroke="#24201e" stroke-width="4"/>
+  </g>
+  <g transform="translate(869 50) rotate(11 100 100)">
+    <rect x="12" y="23" width="210" height="212" rx="12" fill="#24201e"/>
+    <rect x="6" y="17" width="210" height="212" rx="12" fill="#8edbc4" stroke="#24201e" stroke-width="4"/>
+    <path d="M6 33V17A12 12 0 0 1 18 5h68l20 12" fill="#8edbc4" stroke="#24201e" stroke-width="4"/>
+  </g>
+  <g transform="translate(846 66) rotate(2 100 100)">
+    <rect x="12" y="23" width="210" height="212" rx="12" fill="#24201e"/>
+    <rect x="6" y="17" width="210" height="212" rx="12" fill="#fffdfa" stroke="#24201e" stroke-width="4"/>
+    <g fill="#24201e">
+      <path d="M32 43h48v48H32zm9 9v30h30V52zm65-9h48v48h-48zm9 9v30h30V52zM32 117h48v48H32zm9 9v30h30v-30z" fill-rule="evenodd"/>
+      <rect x="89" y="52" width="9" height="9"/><rect x="89" y="75" width="9" height="9"/><rect x="89" y="98" width="9" height="9"/>
+      <rect x="112" y="99" width="9" height="9"/><rect x="135" y="99" width="9" height="9"/><rect x="158" y="99" width="9" height="9"/>
+      <rect x="89" y="122" width="9" height="9"/><rect x="112" y="122" width="9" height="9"/><rect x="158" y="122" width="9" height="9"/>
+      <rect x="89" y="145" width="9" height="9"/><rect x="135" y="145" width="9" height="9"/><rect x="158" y="145" width="9" height="9"/>
+      <rect x="32" y="177" width="9" height="9"/><rect x="55" y="177" width="9" height="9"/><rect x="78" y="177" width="9" height="9"/>
+      <rect x="101" y="177" width="9" height="9"/><rect x="124" y="177" width="9" height="9"/><rect x="147" y="177" width="9" height="9"/>
+    </g>
+  </g>
+</svg>

@@ -10,12 +10,29 @@ const shapeLabels = {
 const dots = DOT_STYLES.map((shape) => [shape, shapeLabels[shape]] as const);
 const corners = CORNER_STYLES.map((shape) => [shape, shapeLabels[shape]] as const);
 
+export const stylePresets = [
+  { name: "Classic", foreground: "#18181b", background: "#ffffff", dots: "square", cornerSquare: "square", cornerDot: "square" },
+  { name: "Citrus", foreground: "#25302b", background: "#fff1b8", dots: "rounded", cornerSquare: "extra-rounded", cornerDot: "dot" },
+  { name: "Midnight", foreground: "#ffffff", background: "#1d2542", dots: "dots", cornerSquare: "extra-rounded", cornerDot: "dot" },
+  { name: "Rose", foreground: "#442c39", background: "#ffe8e2", dots: "classy-rounded", cornerSquare: "extra-rounded", cornerDot: "dot" },
+] as const satisfies readonly (Pick<StyleSettings, "foreground" | "background" | "dots" | "cornerSquare" | "cornerDot"> & { name: string })[];
+
 export type UpdateStyle = <K extends keyof StyleSettings>(key: K, value: StyleSettings[K]) => void;
 
-export function AppearancePanel({ style, onStyle }: { style: StyleSettings; onStyle: UpdateStyle }) {
+export function AppearancePanel({ style, onStyle, onPreset }: { style: StyleSettings; onStyle: UpdateStyle; onPreset: (preset: (typeof stylePresets)[number]) => void }) {
   return (
     <section className="panel">
       <SectionTitle icon={<SlidersHorizontal size={17} />}>Appearance</SectionTitle>
+      <div className="style-presets" role="group" aria-label="Appearance presets">
+        {stylePresets.map((preset) => (
+          <button className="style-preset" key={preset.name} type="button"
+            aria-pressed={!style.transparent && style.foreground === preset.foreground && style.background === preset.background && style.dots === preset.dots && style.cornerSquare === preset.cornerSquare && style.cornerDot === preset.cornerDot}
+            onClick={() => onPreset(preset)}>
+            <span className="preset-swatch" style={{ backgroundColor: preset.background }} aria-hidden="true"><i style={{ backgroundColor: preset.foreground }} /><i style={{ backgroundColor: preset.foreground }} /><i style={{ backgroundColor: preset.foreground }} /></span>
+            <span>{preset.name}</span>
+          </button>
+        ))}
+      </div>
       <div className="field-grid appearance-fields">
         <div className="field">
           <span id="correction-label">Error correction</span>

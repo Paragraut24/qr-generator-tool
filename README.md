@@ -6,6 +6,16 @@ A browser-based tool for making direct, static QR codes. Paste a destination, cu
 
 **[Open the live app →](https://qr-generator-tool-b730.netlify.app/)**
 
+## Start with a guide
+
+| Task | Guide |
+| --- | --- |
+| Ask for reviews | [Google Review QR code](https://qr-generator-tool-b730.netlify.app/google-review-qr-code/) |
+| Share a hosted menu | [Menu QR code](https://qr-generator-tool-b730.netlify.app/menu-qr-code/) |
+| Connect guests to Wi-Fi | [Wi-Fi QR code](https://qr-generator-tool-b730.netlify.app/wifi-qr-code/) |
+
+Each guide explains the task and opens the generator with the right content type selected. The homepage links to all three.
+
 ## What can you make?
 
 | Content | What goes into the code |
@@ -42,6 +52,10 @@ npm run build
 Next.js writes the static site to `out/`. The included [Netlify configuration](netlify.toml) uses `npm run build` and publishes `out`.
 
 The live Netlify release was deployed by upload. To deploy future pushes automatically, connect this repository to the Netlify project and set `main` as the production branch.
+
+The static export includes `sitemap.xml` and `robots.txt` from `public/`. Canonical URLs use the Netlify address in `src/lib/site.ts`; update that constant and both public files if the production domain changes or pages are added.
+
+To track indexing, add the site's URL-prefix property to Google Search Console, verify ownership, and submit `https://qr-generator-tool-b730.netlify.app/sitemap.xml`. Search Console does not require adding analytics code to the generator.
 
 ## Before printing
 

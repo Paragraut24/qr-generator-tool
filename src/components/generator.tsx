@@ -8,8 +8,8 @@ import { ContentPanel } from "./content-panel";
 import { LogoPanel, type Logo } from "./logo-panel";
 import { PreviewPanel } from "./preview-panel";
 
-export function Generator() {
-  const [preset, setPreset] = useState<Preset>("url");
+export function Generator({ initialPreset = "url" }: { initialPreset?: Preset }) {
+  const [preset, setPreset] = useState<Preset>(initialPreset);
   const [content, setContent] = useState<Content>({
     url: "",
     review: "",

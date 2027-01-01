@@ -1,5 +1,6 @@
 import { LockKeyhole, QrCode, ShieldCheck } from "lucide-react";
 import { Generator } from "../components/generator";
+import { guides } from "../lib/guides";
 
 export default function Home() {
   return (
@@ -19,7 +20,24 @@ export default function Home() {
           <p>Add a link, text, or Wi-Fi network. Download a QR code that lasts.</p></div>
           <div className="paper-art" aria-hidden="true"><i /><i /><b><QrCode size={100} strokeWidth={2.4} /></b></div>
         </section>
-        <Generator />
+        <div id="generator"><Generator /></div>
+        <section className="guide-links" aria-labelledby="guide-links-title">
+          <div className="guide-links-heading">
+            <span className="guide-eyebrow">QUICK GUIDES</span>
+            <h2 id="guide-links-title">Make a QR code for your next project.</h2>
+            <p>Choose a starting point, then customize and download your code.</p>
+          </div>
+          <div className="guide-card-grid">
+            {guides.map((guide) => (
+              <a className="guide-card" href={`/${guide.slug}/`} key={guide.slug}>
+                <span className="guide-card-label">{guide.label}</span>
+                <strong>{guide.cardTitle}</strong>
+                <span>{guide.cardDescription}</span>
+                <span className="guide-card-action">Open guide <span aria-hidden="true">↗</span></span>
+              </a>
+            ))}
+          </div>
+        </section>
       </main>
       <footer className="frame site-footer">
         <span><LockKeyhole size={14} /> Everything stays in your browser.</span>
